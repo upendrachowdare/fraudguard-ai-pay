@@ -1,0 +1,19 @@
+.alert {
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.alert.error {
+  background: #ffe6e6;
+  color: #9b1c1c;
+}
+
+.approved {
+  color: #047857;
+  font-weight: 700;
+}
+
+.review {
+  color: #b45309;
+  font-weight: 700;
+}

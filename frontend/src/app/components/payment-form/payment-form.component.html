@@ -1,0 +1,42 @@
+<form class="payment-form" (ngSubmit)="onSubmit()">
+  <div class="field-group">
+    <label>Amount</label>
+    <input type="number" [(ngModel)]="amount" name="amount" min="1" required />
+  </div>
+
+  <div class="field-group">
+    <label>Currency</label>
+    <select [(ngModel)]="currency" name="currency">
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="GBP">GBP</option>
+    </select>
+  </div>
+
+  <div class="field-group">
+    <label>Customer email</label>
+    <input type="email" [(ngModel)]="customerEmail" name="customerEmail" required />
+  </div>
+
+  <div class="field-group">
+    <label>Billing country</label>
+    <select [(ngModel)]="billingCountry" name="billingCountry">
+      <option value="US">US</option>
+      <option value="GB">GB</option>
+      <option value="DE">DE</option>
+      <option value="CA">CA</option>
+      <option value="AU">AU</option>
+    </select>
+  </div>
+
+  <div class="field-group">
+    <label>Payment method</label>
+    <select [(ngModel)]="paymentMethod" name="paymentMethod">
+      <option value="card">Card</option>
+      <option value="wallet">Wallet</option>
+      <option value="bank">Bank</option>
+    </select>
+  </div>
+
+  <button type="submit" class="primary">Submit payment</button>
+</form>

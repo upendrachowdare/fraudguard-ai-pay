@@ -1,0 +1,21 @@
+<div class="app-shell">
+  <header>
+    <h1>{{ title }}</h1>
+    <p>Demo payment flow with built-in fraud risk review.</p>
+  </header>
+
+  <section class="card">
+    <app-payment-form (submitPayment)="handleSubmit($event)"></app-payment-form>
+  </section>
+
+  <section class="card" style="margin-top: 20px;">
+    <h2>Transaction outcome</h2>
+    <div *ngIf="loading">Submitting payment...</div>
+    <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+    <div *ngIf="paymentResult">
+      <p><strong>Decision:</strong> <span [ngClass]="{ approved: paymentResult.decision === 'approve', review: paymentResult.decision === 'review' }">{{ paymentResult.decision }}</span></p>
+      <p><strong>Fraud score:</strong> {{ paymentResult.fraudScore }}</p>
+      <p><strong>Explanation:</strong> {{ paymentResult.explanation }}</p>
+    </div>
+  </section>
+</div>
